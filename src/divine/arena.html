@@ -1,0 +1,163 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>无名渡 · 试剑</title>
+<style>FONTS
+:root{--ink:#191c1c;--red:#a53022;--paper:#f3efe6;--smoke:#595750}
+*{box-sizing:border-box}body{margin:0;background:#e9e5db;color:var(--ink);font:15px "SimSun",serif;user-select:none;overflow:hidden}
+#fight{position:absolute;inset:0;width:100%;height:100%}button,select,a{cursor:pointer;text-decoration:none;font:inherit;color:inherit;border:0;background:transparent;padding:8px 10px;touch-action:manipulation}button:hover,a:hover{color:var(--red)}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--red)}
+[hidden]{display:none!important}
+header,nav,#options,#actions,footer,.line,.row,#modes,#kitTools,#closer{display:flex;align-items:center}
+header,footer{position:absolute;left:3vw;right:3vw;justify-content:space-between}
+header{top:3.8vh;align-items:flex-start}
+#badge,#options,footer div{position:relative}
+#badge,#title,#count,#options,#guide,footer div{isolation:isolate}
+#badge:before,#title:before,#count:not(:empty):before,#options:before,#guide:before,footer div:before{content:"";position:absolute;inset:-32px -65px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse closest-side,#f5f1e7f2 39%,#f5f1e7a1 66%,transparent 100%)}
+#title:before{inset:-58px -59px}
+#badge{min-width:185px;width:19vw;max-width:306px;text-shadow:0 1px 4px #fff}
+#brand{font:clamp(28px,2.7vw,39px) brush,KaiTi;letter-spacing:2px}
+#caption{font:16px KaiTi;letter-spacing:1px;margin-left:8px}
+meter{appearance:none}
+.bar{height:9px;background:#39342e3b;margin-top:6px;clip-path:polygon(0 0,99% 5%,100% 88%,7% 98%,1% 80%);position:relative}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#681b12,#ba3927);transition:width .1s}
+.bar+ .bar{height:5px;margin-top:3px}.bar+.bar i{background:linear-gradient(90deg,#916530,#d3a14d)}
+#info{font:12px system-ui;letter-spacing:1px;margin-top:6px;color:#413a32}
+#modes{gap:9px;position:absolute;top:3.8vh;left:50%;transform:translateX(-50%);border-bottom:1px solid #37372e47;padding-bottom:4px}
+#modes button{font:17px KaiTi;white-space:nowrap;font-weight:600;letter-spacing:1px}
+#modes button.on,.solid{background:#1b2020;color:#fff9e8;clip-path:polygon(3% 2%,98% 0,100% 86%,97% 98%,0 100%,2% 82%,0 6%);padding:10px 16px}
+.solid:hover,#modes button.on:hover{color:#efe2ce;background:#98291f}
+#options{font:15px KaiTi;gap:5px}
+#boss{position:absolute;top:12%;width:26vw;text-align:center;left:37vw;text-shadow:0 0 3px var(--paper),0 0 7px var(--paper);font:19px brush,KaiTi;letter-spacing:4px}
+#title{position:absolute;left:6.4vw;top:25.5%;display:flex;flex-direction:row-reverse;gap:9px;align-items:flex-start;pointer-events:none;text-shadow:0 0 10px #faf7e9}
+#title b,#title span{writing-mode:vertical-rl}
+#title b{font:clamp(38px,5.5vw,90px) brush,KaiTi;letter-spacing:4px}
+#title span{font:clamp(13px,1.32vw,22px) KaiTi;letter-spacing:3px;padding:6px 2px;border-top:2px solid var(--red)}
+#count{position:absolute;top:29%;right:7vw;font:24px brush,KaiTi;text-align:center;pointer-events:none}
+#count b{font:italic 60px Georgia;color:#9e2b1d;display:block}
+#note{position:absolute;bottom:22%;text-align:center;width:100%;color:#8d251c;font:20px KaiTi;letter-spacing:2px;text-shadow:0 0 6px white;pointer-events:none}
+#deck{position:absolute;bottom:3.8vh;left:50%;transform:translateX(-50%);white-space:nowrap}
+#five{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:14px;font:19px brush,KaiTi}
+#five span{font:13px SimSun;letter-spacing:2px;margin-right:8px}
+#five i{width:30px;height:30px;display:grid;place-items:center;font-style:normal;border:1px solid #514c434d;color:#565045}
+#five i[tabindex="0"]{cursor:pointer}
+#five i[tabindex="0"]:hover,#five i:focus-visible{outline:1px solid var(--red);outline-offset:2px}
+#five i.lit{color:#1c2222;border-color:#1c2222}
+#five i.on{background:#a02b1c;color:#f6f0de;border:3px double #f6f0de;transform:rotate(-4deg) scale(1.15)}
+#actions{gap:7px}
+#actions button{display:flex;align-items:center;flex-direction:column;gap:4px;padding:3px 6px;font:15px KaiTi;min-width:68px;position:relative}
+#actions kbd{background:#242827;color:#f8f3e9;font:15px Georgia;min-width:31px;padding:6px 7px;border-radius:2px;box-shadow:0 2px 0 #929389}
+#actions button.used kbd,#actions button.ready kbd{background:var(--red)}
+#actions em{font:11px system-ui;color:#e8e5dc;position:absolute;top:3px;line-height:29px;min-width:32px;background:#45494a}
+#actions .dim{opacity:.55}
+footer{bottom:4vh;pointer-events:none;font-size:14px}
+footer>div,footer>a{pointer-events:auto}
+footer div{display:flex;align-items:center;gap:3px;flex-wrap:wrap;max-width:23vw}
+footer button,footer select{padding:7px 6px;font:14px KaiTi;background:#f9f6ec61}
+#guide{position:absolute;bottom:12vh;left:3vw;max-width:20vw;font:13px/1.8 system-ui;color:#4e4942}
+#guide b{font:22px brush,KaiTi;display:block;color:var(--ink)}
+dialog{padding:0;border:1px solid #82755b63;background:var(--paper);color:var(--ink);min-width:260px;overflow:auto;max-height:94vh;max-width:95vw;box-shadow:0 20px 80px #0c0d0c4d}
+dialog::backdrop{background:#0c100f99;backdrop-filter:blur(5px)}
+#kit{width:1000px;padding:24px 32px}
+#closer{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font:36px brush,KaiTi;letter-spacing:5px}
+#closer button{font:28px serif}
+#schools,#swords{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 16px}
+#swords{grid-template-columns:repeat(5,1fr);gap:7px}
+#schools button,#swords button{border:1px solid #403c352c;background:#eeebe2;position:relative}
+#schools button{text-align:left;padding:15px}
+#schools b{font:26px brush,KaiTi;margin-right:8px}
+#schools p{font:13px/1.6 system-ui;margin-top:6px}
+#swords canvas{width:100%;height:auto;display:block}
+#swords button{font:19px brush,KaiTi}
+#swords button.selected,#schools button.selected{background:#fffaf0;border-color:#a52e21;box-shadow:inset 0 0 0 1px #a52e21}
+.selected:after{position:absolute;right:6px;top:6px;content:'◆';font-size:10px;color:var(--red)}
+#skills{display:grid;grid-template-columns:1fr 1fr;gap:9px;font:13px/1.7 system-ui}
+#skills b{font:17px KaiTi;color:#84291e;margin-right:7px}
+#kitTools{margin-top:16px;gap:10px;justify-content:end}
+#kitTools span{margin-right:auto;font-size:13px}
+#summary{text-align:center;padding:32px 48px}#summary p{margin:17px 0}
+@media(max-width:1120px){footer div{max-width:17vw}#guide{display:none}#modes{gap:0}#modes button{font-size:14px;padding:8px}#actions button{min-width:54px;font-size:13px}#options{gap:0;font-size:14px}#options>*{padding:7px}#caption{font-size:13px}}
+@media(max-height:680px){#five{margin-bottom:4px}#deck{bottom:2vh}#actions kbd{padding:3px 6px}#kit{padding:14px}#schools p{display:none}#schools button{padding:6px}#title b{font-size:39px}}
+@media(max-width:810px){#modes{top:14vh}#options a,#guide,#count{display:none}footer{bottom:19vh}footer div{max-width:46vw}#title{left:3vw;top:27%}#title b{font-size:32px}#title span{font-size:12px}#actions{gap:0}#actions button{font-size:12px;min-width:40px;padding:4px}#actions kbd{font-size:13px}#schools,#swords{gap:3px}#schools button,#swords button{padding:6px;font-size:14px}#schools p,#schools span,#kitTools span{display:none}#kit{padding:12px}#skills{grid-template-columns:1fr}#boss{top:22%}#note{bottom:26%}#five{font-size:16px}#caption{display:none}#badge{min-width:115px}#info{font-size:10px}}
+#audioBar{display:flex;align-items:center;gap:2px}#audio{min-width:80px}
+#volume{width:61px;accent-color:var(--red);margin-right:9px;cursor:pointer;height:14px}
+#pair{position:absolute;left:3vw;bottom:calc(12vh + 72px);display:flex;gap:6px}
+#pair button{border:1px solid #26252469;background:#f7f3e8bb;padding:7px 12px 6px;font:18px brush,KaiTi}
+#pair button[aria-pressed=true]{color:var(--paper);background:#16191b}
+#pair button[value="0"][aria-pressed=true]{color:#ffe3a3;background:#352711;border-color:#aa8135}
+#pair small{font:12px Georgia;opacity:.72;margin-right:2px}
+#swords{grid-template-columns:1.12fr repeat(5,1fr)}
+#swords button:last-child{grid-area:1 / 1 / 3 / 2;background-image:radial-gradient(ellipse at left bottom,#a9afaa63,transparent 70%);font-size:26px}
+#swords button:last-child small{display:block;font:13px KaiTi;color:#484740;letter-spacing:3px;margin:6px 0}
+#swords button:last-child canvas{margin:14px 0;transform:rotate(-12deg) scale(1.02)}
+#swords button:nth-child(1){background-image:linear-gradient(35deg,#a5721919,transparent)}
+@media(max-width:1200px){#volume{width:40px}#pair{bottom:calc(12vh + 85px)}}
+@media(max-width:1120px){#audio{min-width:70px}#pair{bottom:11vh}#volume{display:none}#pair button{font-size:14px;padding:6px}}
+@media(max-width:900px){#volume{display:none}#options a{display:none}#swords button:last-child small:last-child{display:none}#swords button:last-child{font-size:18px}#swords button:last-child canvas{margin:5px 0}}
+@media(max-width:810px){#pair{bottom:auto;top:21%;left:3vw}#swords{grid-template-columns:repeat(3,1fr)}#swords button:last-child{grid-area:1 / 1 / 3 / 2}#swords canvas{max-width:120px;margin:auto}}
+@media(max-height:550px){#pair{display:none}}
+#clanName{font:16px KaiTi;margin-left:7px;white-space:nowrap}
+#caption{font-size:15px;white-space:nowrap;margin-left:6px}
+#host{position:relative;margin-top:6px;width:min(180px,19vw);padding:4px 0 5px;display:flex;align-items:center;justify-content:space-between;color:var(--hue);border-bottom:1px solid #291f1622;text-shadow:0 0 4px #fff}
+#host span{font:13px Georgia,SimSun;color:#2a271e}
+#host b{font:22px brush,KaiTi}#host i{background:currentColor;height:2px;width:100%;position:absolute;left:0;bottom:-1px;transform-origin:left}
+#title b.long{font-size:clamp(28px,5.6vh,52px)}
+#pair{max-width:26vw;flex-wrap:wrap}
+#pair #summon{background:#862f22;color:#fff7e3;border-color:transparent}
+#clans{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:11px 0 7px}
+#clans button{position:relative;border:1px solid #564e4538;padding:6px 2px;font:19px brush,KaiTi}
+#clans button.selected{background:var(--ink);color:var(--paper)}
+#clans .selected:after{display:none}
+#sectDesc{font:13px/1.6 system-ui;color:#41392e}
+#sectDesc b{font:17px KaiTi;color:var(--red);margin-right:12px}
+#look,#browse{color:var(--red)}
+#book{width:min(1220px,94vw);padding:21px 28px 17px;background:radial-gradient(ellipse,#f9f7ef,#ede9dd)}
+#bookHeader{display:flex;align-items:center;gap:20px;padding-bottom:12px}
+#bookHeader span,#bookFoot{color:#594c41;font:15px KaiTi;letter-spacing:1px}
+#bookHeader button{font-size:25px;margin-left:auto}
+#forms{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#87745040;border:1px solid #87745040}
+#forms button{position:relative;background:#f5f1e6;padding:0 4px 12px;display:flex;flex-direction:column;align-items:center}
+#forms canvas{display:block;width:100%;max-width:23.5vh;height:auto}
+#forms span{font:19px brush,KaiTi;color:var(--hue);position:absolute;left:7%;top:6%;writing-mode:vertical-rl;letter-spacing:.12em}
+#forms b{font:23px brush,KaiTi;letter-spacing:2px}
+#forms small{line-height:1.5;font-size:12px;max-width:16em;color:#574b42;margin-top:3px}
+#forms button:hover,#forms button.chosen{background:#fffdf4;box-shadow:inset 0 0 0 1px var(--hue);color:var(--hue)}
+#bookFoot{text-align:center;margin-top:14px;font-size:14px}
+#actions button{min-width:62px}
+#actions button:last-child kbd{background:#26463a}
+@media(max-height:800px){#kit{padding:14px 24px}#kit h1{font-size:29px}#schools button{padding:9px}#schools,#swords{margin:7px 0 10px}#kitTools{margin-top:9px}#swords button{padding:5px}#clans{margin-top:3px}}
+@media(max-width:1180px){#badge{min-width:223px}#actions{gap:1px}#actions button{min-width:55px;font-size:13px}#clanName{font-size:14px}#caption{font-size:13px}#pair button{padding:5px 6px}#title{top:29%}}
+@media(max-width:960px){#actions button{min-width:42px;padding:4px}#actions{gap:0}#pair{max-width:24vw}#kitTools span{display:none}#badge{min-width:179px}#clanName{display:none}}
+@media(max-width:810px){#book{padding:12px}#forms{grid-template-columns:repeat(2,1fr)}#bookHeader h1{font-size:22px}#bookHeader span{font-size:12px}#clans{grid-template-columns:repeat(5,1fr)}#kitTools button{font-size:13px;padding:6px}#title{top:37%}#title b.long{font-size:26px}#actions button{min-width:35px;font-size:11px}#deck{max-width:99vw}#actions span{max-width:4em;white-space:normal}#pair{top:30%;max-width:25vw}#pair button{font-size:12px}#pair small{display:none}#host b{font-size:14px}#host{width:126px}}
+@media(min-width:700px) and (max-width:1120px){
+ #pair{max-width:22vw;top:auto;bottom:calc(4vh + 77px);gap:4px}
+ #pair button{font-size:13px;padding:5px 6px}
+ footer{bottom:4vh}
+ footer div{max-width:20vw;gap:1px}
+ footer button,footer select{padding:6px 4px;font-size:13px}
+ #actions button{padding:4px;min-width:42px;font-size:12px}
+}
+@media(min-width:700px) and (max-width:810px){
+ #clans{grid-template-columns:repeat(9,1fr)}
+ #swords{grid-template-columns:repeat(6,1fr)}
+ #swords canvas{max-width:100%}
+ #skills{grid-template-columns:1fr 1fr;gap:4px}
+ #kit{padding:12px}
+ #forms{grid-template-columns:repeat(5,1fr)}
+ #forms b{font-size:18px}
+ #forms span{font-size:14px}
+ #forms small{font-size:11px}
+ #title{top:26%}
+}
+</style>
+<canvas id=fight></canvas>
+<header><div id=badge><span id=brand>孤鸿</span><span id=clanName></span><span id=caption></span><div class=bar><i id=hp></i></div><div class=bar><i id=qi></i></div><div id=info></div><div id=host hidden><b></b><span></span><i></i></div></div>
+<div id=options><a href="无名渡·动效谱.html">动效谱 ↗</a><div id=audioBar><button id=audio>点按开声</button><input id=volume aria-label="音量" title="音量" type=range min=0 max=100 value=85></div><button class=solid id=equip>门派 · 名剑</button></div></header>
+<nav id=modes><button>五式演示</button><button>试招</button><button>围攻</button><button>首领</button></nav>
+<div id=boss hidden>玄角 · 渡主<div class=bar><i></i></div></div>
+<div id=title><span></span><b></b></div><div id=count></div><div id=note></div>
+<div id=pair><button value=10><small>Z</small> 墨守</button><button value=0><small>X</small> 轩辕</button><button id=summon><small>V</small> 十剑化身</button></div><div id=guide></div><footer><div><button id=pause>暂停</button><button id=step>逐帧</button><select id=speed aria-label="速度"><option>1×</option><option>0.5×</option><option>0.25×</option></select></div><div><button id=view>斜俯</button><button id=fx>墨迹 开</button><button id=reset>重开</button></div></footer>
+<div id=deck><div id=five><span>五重墨境</span><i>清</i><i>淡</i><i>重</i><i>浓</i><i>焦</i></div><div id=actions></div></div>
+<dialog id=kit><div id=closer><h1>门派与名剑</h1><button aria-label="关闭">×</button></div>
+<div id=clans></div><div id=sectDesc><b></b><span></span></div><div id=schools></div><div id=swords></div><div id=skills></div><div id=kitTools><span>每局一门一派一剑，切换将重新开局。</span><button id=browse>十剑化身 ↗</button><button id=look>试用化身</button><button id=watch>演示五式</button><button id=start class=solid>开局试招</button></div></dialog>
+<dialog id=book aria-label="十剑化身"><div id=bookHeader><h1>十剑化身</h1><span>点击人物进入试招 · 化身十秒</span><button id=bookClose aria-label="关闭">×</button></div><div id=forms></div><div id=bookFoot>R 请神　·　J 五式　·　F 绝技　·　G 门派技　　按 V 再选</div></dialog>
+<dialog id=summary><h1></h1><p></p><button id=retry class=solid>再战</button><button id=choose>门派 · 名剑</button></dialog>
+<script>CODE</script></html>

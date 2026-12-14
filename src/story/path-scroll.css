@@ -1,0 +1,66 @@
+#pathScroll{position:absolute;right:2.9%;top:30%;z-index:4;pointer-events:auto;color:#202823;font-size:clamp(12px,1.08cqw,19px);text-align:right;line-height:1.32;font-family:var(--k)}
+#pathScroll .pathTop{font-weight:bold;display:inline-flex;align-items:center;font-size:1.05em;letter-spacing:.12em;background:#21362ff0;color:#fffaf0;padding:.53em .95em;gap:.55em;box-shadow:0 1px 0 #fcf7e69c}
+#pathScroll .pathTop i{border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-.12em) rotate(45deg);width:.42em;height:.42em}
+#pathScroll.unrolled .pathTop i{transform:translateY(.13em) rotate(225deg)}
+#pathScroll svg{width:2.5em;height:2.5em;fill:currentColor}
+#pathScroll.bound .pathTop{padding:.19em .62em .19em .22em;background:#f9f6eac9;color:#222a24;font-weight:normal;letter-spacing:.024em;border:1px solid #413c2a40}
+#pathScroll.bound .pathTop svg{width:1.79em;height:1.79em;color:#8f3122}
+#pathScroll.bound{top:26%}
+#pathScroll .pathLeaf{padding:.74em 1em .38em;background:linear-gradient(135deg,#fcf9eff5,#f1ecdef2);text-align:left;box-shadow:0 .36em 1.35em #191b1521,0 0 0 1px #514e342b;width:16.2em;box-sizing:border-box}
+#pathScroll .pathLeaf[hidden],#pathScroll[hidden],#pathScroll .pathLeaf div[hidden]{display:none}
+#pathScroll p{color:#852e21;font:normal .88em system-ui;margin:0 0 .52em;letter-spacing:.1em}
+#pathScroll .pathLeaf button{display:grid;grid-template-columns:2.75em 1fr 4.7em 1.3em;align-items:center;justify-items:start;color:#232623;border-top:1px solid #6158443b;padding:.47em 0;width:100%;height:auto;border-radius:0;background:transparent}
+#pathScroll .pathLeaf button:hover,#pathScroll .pathLeaf button:focus-visible{color:#95281a;background:#ebdcc68a}
+#pathScroll strong{font:bold 1.45em var(--k);letter-spacing:.045em}
+#pathScroll kbd{font:normal .86em Georgia,serif;border:1px solid #8f312291;justify-self:end;padding:.03em .31em;color:#852e21}
+#pathScroll span,#pathScroll small{font:normal .94em/1.55 'Microsoft Yahei',sans-serif}
+#pathScroll small:not(:empty){display:block;margin-bottom:.52em}
+@media(max-height:520px),(max-width:850px){
+ #pathScroll,#pathScroll.bound{top:31%;right:2%;font-size:11px}
+ #pathScroll.unrolled{top:14%;z-index:9}
+ #pathScroll .pathLeaf button{padding:.23em 0}
+ #pathScroll .pathLeaf{width:16.9em}
+ #pathScroll .pathTop{min-height:2.65em}
+}
+@media(max-aspect-ratio:1/1){#pathScroll,#pathScroll.bound{top:36%}#pathScroll.unrolled{top:21%}}
+
+#pathScroll.playing:not(.bound):not(.unrolled){top:39.5%}
+@media(min-width:851px) and (min-height:521px){
+ #pathScroll.bound.playing{left:3.45%;right:auto;top:23%;text-align:left}
+ #pathScroll.bound.playing .pathTop{writing-mode:vertical-rl;background:none;border:0;padding:0;box-shadow:none;color:#181b1a;display:block;text-shadow:0 0 9px #fff,0 0 15px #fff,0 0 22px ivory;text-align:start}
+ #pathScroll.bound.playing .pathTop b{display:block;font:bold 3.12em/1.12 var(--k);letter-spacing:.13em}
+ #pathScroll.bound.playing .pathTop span{display:block;font:1.25em/1.35 var(--k);margin-top:.5em;letter-spacing:.1em}
+ #pathScroll.bound.playing .pathTop svg,#pathScroll.bound.playing .pathTop i{display:none}
+ #pathScroll.bound.playing .pathLeaf{position:absolute;left:0;top:106%}
+ #hud:has(#pathScroll.bound.playing) #scroll{display:none}
+ #pathScroll.bound:not(.playing) .pathTop span{font-size:.95em}
+}
+@media(max-width:850px),(max-height:520px){
+ #pathScroll.bound.playing:not(.unrolled){top:40.5%}
+ #pathScroll.bound .pathTop span{display:none}
+ #pathScroll.bound .pathTop{min-height:2.45em}
+}
+
+#figureBook{border:0;box-sizing:border-box;width:min(91vw,142dvh,1320px);max-width:96vw;max-height:94dvh;margin:auto;overflow:auto;touch-action:pan-y;padding:clamp(12px,1.7vw,28px);background:#f9f6ecd9;background-color:#faf8f0;color:#202220;font-family:var(--k);font-size:clamp(13px,1.37vw,24px);box-shadow:0 1.4em 4em #10160e40}
+#figureBook::backdrop{background:#15211f80}
+#figureBook header,#figureBook footer {display:flex;align-items:center;justify-content:space-between;gap:.9em}
+#figureBook h2{font:bold 1.65em var(--k);letter-spacing:.12em;margin:0}
+#figureBook header {border-bottom:1px solid #2420185e;padding:0 .34em .64em}
+#figureBook header small{color:#844134;font-size:.88em;letter-spacing:.24em;margin-right:auto}
+#figureBook header button{font:bold 1em var(--k);padding:.4em .9em;border:1px solid #372c254c}
+#figureBook footer{font: .85em/1.45 system-ui;padding:.9em .45em 0;color:#4e524a}
+#figureBook footer b{margin-left:auto;color:#904435}
+#figureBook .portraits{display:grid;grid-template-columns:17.8fr 13fr 15.3fr 17.4fr 19fr 17.5fr;background: center top/100% auto no-repeat url(PICTRAVELLERS);background-blend-mode:multiply;background-color:#faf8f0;position:relative}
+#figureBook .portraits:before{content:'';grid-row:1;grid-column:1;aspect-ratio:342/819}
+#figureBook .portraits button{grid-row:1/3;padding:0;display:flex;align-items:end;color:inherit;justify-content:center;min-height:calc(100% + 2.6em);position:relative;outline-offset:-2px;font:bold 1.16em var(--k)}
+#figureBook .portraits span{letter-spacing:.12em;font-weight:normal;padding:.2em .37em .17em .49em}
+#figureBook .portraits button.chosen span{background:#983623;color:#fff9ea;box-shadow:0 0 0 1px #983623,inset 0 0 0 1px #fff8ddcb}
+#figureBook .portraits button:hover{background:linear-gradient(0deg,#a33a2116,transparent 95%)}
+#figureBook .portraits{margin-bottom:3.1em}
+@media(max-width:650px){
+ #figureBook .portraits button{font-size:clamp(10px,2.65vw,15px)}
+ #figureBook .portraits span{letter-spacing:0;padding:.31em .1em;white-space:nowrap}
+ #figureBook .portraits{margin-bottom:2.6em}
+ #figureBook footer{font-size:.8em}
+ #figureBook header small,#figureBook footer b{display:none}
+}
