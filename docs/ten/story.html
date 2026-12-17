@@ -1,27 +1,27 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><script>
 window.inkBoot=(async()=>{
-const parts=["8b544295bf64-0.bin", "8b544295bf64-1.bin", "8b544295bf64-2.bin", "8b544295bf64-3.bin", "8b544295bf64-4.bin"];
+let idle=Date.now();const parts=["8b544295bf64-0.bin", "8b544295bf64-1.bin", "8b544295bf64-2.bin", "8b544295bf64-3.bin", "8b544295bf64-4.bin"];
 if(!window.DecompressionStream||!crypto.subtle)throw Error();
 let done=0;
 async function read(url){
  for(let i=0;i<3;i++){
- const c=new AbortController(),timer=setTimeout(()=>c.abort(),[6500,11000,18000][i]);
+ const c=new AbortController(),timer=setInterval(()=>{if(Date.now()-idle>22000)c.abort()},1000);idle=Date.now();
  try{
  const r=await fetch(url,{signal:c.signal,priority:'high',cache:i?'reload':'default'});
  if(!r.ok)throw Error();
- const bytes=await r.arrayBuffer();
+ const reader=r.body.getReader(),chunks=[];for(;;){const {value,done}=await reader.read();if(done)break;idle=Date.now();chunks.push(value)}const bytes=new Blob(chunks);
  window.inkProgress=++done;
  const el=document.getElementById('inkProgress');if(el)el.textContent=done+' / 5';
  return bytes
- }catch(e){if(i===2)throw e}finally{clearTimeout(timer)}
+ }catch(e){if(i===2)throw e}finally{clearInterval(timer)}
  }}
 const buf=await new Blob(await Promise.all(parts.map(read))).arrayBuffer();
 const digest=await crypto.subtle.digest('SHA-256',buf);
 if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!=='8b544295bf64569f388285e49d32c880b941405f2da3409124cb5f3d2357c92d')throw Error();
 return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 })().catch(()=>null)
-</script><title>无名渡 · 十剑降神 | 还有一船 · 忆剑归来 Alpha 9.3</title><meta name="theme-color" content="#162724"><style>@font-face{font-display:swap;font-family:wm;src:url(ink93.woff2) format("woff2");font-display:swap}
+</script><title>无名渡 · 十剑降神 | 还有一船 · 忆剑归来 Alpha 9.3</title><meta name="theme-color" content="#162724"><style>
 :root{--ink:#162523;--red:#a63620;--gold:#dfb777;--paper:#f7efdc;--brush:wm,STKaiti,KaiTi,serif;--serif:"Songti SC",SimSun,serif;--sans:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);font:16px/1.65 var(--sans);background:var(--paper)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -31,9 +31,9 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:
 button:hover:not(:disabled){color:var(--red)}button:active:not(:disabled){transform:translateY(2px)}
 svg{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.22em}
 #page,#scenery,#fight,#hud{position:absolute;inset:0;width:100%;height:100%}
-#scenery{background:#152c2d center/cover no-repeat url(cover93.webp);pointer-events:none}
+#scenery{background:#152c2d center/cover no-repeat var(--cover93,none);pointer-events:none}
 #scenery:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 44% 49%,transparent 55%,#522c121f)}
-.inside #scenery,.pictorial #scenery{background:#152c2d center/cover no-repeat url(river93.webp)}
+.inside #scenery,.pictorial #scenery{background:#152c2d center/cover no-repeat var(--river93,none)}
 .inside #scenery:after{background:#f8f1e5de}
 .sub-port #scenery:after{background:linear-gradient(#f8efdc38,#ffedd536 39%,#f6eee0a1 65%,#19272430)}
 .pictorial #scenery:after{background:linear-gradient(95deg,#fcf2df 4%,#f5ead7ec 36%,transparent 78%)}
@@ -502,7 +502,8 @@ document.getElementById('inkProgress').textContent=(window.inkProgress||0)+' / 5
 window.inkBoot.then(code=>{
 if(!code){location.replace('story-single.html'+location.search+location.hash);return}
 const script=document.createElement('script');script.textContent=code;
-document.getElementById('inkWait').remove();document.body.append(script);delete window.inkBoot
+document.getElementById('inkWait').remove();document.body.append(script);delete window.inkBoot;
+requestAnimationFrame(()=>{const style=document.createElement('style');style.textContent='@font-face{font-family:wm;src:url(ink93.woff2);font-display:swap}:root{--cover93:url(cover93.webp);--river93:url(river93.webp)}';document.head.append(style)})
 })
 </script></body></html>
 

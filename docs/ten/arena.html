@@ -2,27 +2,27 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script>
 window.inkBoot=(async()=>{
-const parts=["26e74e1cce81-0.bin", "26e74e1cce81-1.bin", "26e74e1cce81-2.bin", "26e74e1cce81-3.bin", "26e74e1cce81-4.bin"];
+let idle=Date.now();const parts=["26e74e1cce81-0.bin", "26e74e1cce81-1.bin", "26e74e1cce81-2.bin", "26e74e1cce81-3.bin", "26e74e1cce81-4.bin"];
 if(!window.DecompressionStream||!crypto.subtle)throw Error();
 let done=0;
 async function read(url){
  for(let i=0;i<3;i++){
- const c=new AbortController(),timer=setTimeout(()=>c.abort(),[6500,11000,18000][i]);
+ const c=new AbortController(),timer=setInterval(()=>{if(Date.now()-idle>22000)c.abort()},1000);idle=Date.now();
  try{
  const r=await fetch(url,{signal:c.signal,priority:'high',cache:i?'reload':'default'});
  if(!r.ok)throw Error();
- const bytes=await r.arrayBuffer();
+ const reader=r.body.getReader(),chunks=[];for(;;){const {value,done}=await reader.read();if(done)break;idle=Date.now();chunks.push(value)}const bytes=new Blob(chunks);
  window.inkProgress=++done;
  const el=document.getElementById('inkProgress');if(el)el.textContent=done+' / 5';
  return bytes
- }catch(e){if(i===2)throw e}finally{clearTimeout(timer)}
+ }catch(e){if(i===2)throw e}finally{clearInterval(timer)}
  }}
 const buf=await new Blob(await Promise.all(parts.map(read))).arrayBuffer();
 const digest=await crypto.subtle.digest('SHA-256',buf);
 if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!=='26e74e1cce81108d1719e9779b1db75406e6cb1799d03217fe2e4ab0e1a31566')throw Error();
 return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 })().catch(()=>null)
-</script><title>无名渡 · 十剑降神 · 满修演武 · 忆剑归来 · Alpha 9.3</title><style>@font-face{font-display:swap;font-family:wm;src:url("ink93.woff2")}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+</script><title>无名渡 · 十剑降神 · 满修演武 · 忆剑归来 · Alpha 9.3</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 :root{font:16px/1.5 "Microsoft YaHei",sans-serif;--ink:#173333;--red:#983722;--line:#79663952;--paper:#eee8d4;--brush:wm,STKaiti,KaiTi,serif}
 body,h1,h2,h3,h4,p{margin:0}body{overflow:hidden;background:#0b2228;color:var(--ink)}[hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:#fff9df24;border:1px solid var(--line);border-radius:1px;transition:background .14s,box-shadow .12s;position:relative}
@@ -443,7 +443,8 @@ document.getElementById('inkProgress').textContent=(window.inkProgress||0)+' / 5
 window.inkBoot.then(code=>{
 if(!code){location.replace('arena-single.html'+location.search+location.hash);return}
 const script=document.createElement('script');script.textContent=code;
-document.getElementById('inkWait').remove();document.body.append(script);delete window.inkBoot
+document.getElementById('inkWait').remove();document.body.append(script);delete window.inkBoot;
+requestAnimationFrame(()=>{const style=document.createElement('style');style.textContent='@font-face{font-family:wm;src:url(ink93.woff2);font-display:swap}:root{--cover93:url(cover93.webp);--river93:url(river93.webp)}';document.head.append(style)})
 })
 </script></body></html>
 
