@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0c1e21"><link rel="preconnect" href="https://cdn.jsdmirror.cn" crossorigin><title>十剑降神 · 横屏手机版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#08191b;color:#ffeac0;overflow:hidden;overscroll-behavior:none;font:16px KaiTi,serif}body{position:fixed;inset:0;background:radial-gradient(ellipse at 40% 10%,#234649,transparent 75%);user-select:none}button{font:inherit;color:inherit;border:1px solid #ae925a88;background:#0f282b;border-radius:3px;cursor:pointer;touch-action:manipulation;padding:8px 14px}button:active{filter:brightness(1.45)}[hidden]{display:none!important}
+main{position:absolute;inset:max(3vh,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) max(3vh,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left));display:grid;grid-template-rows:auto 1fr auto;gap:3vh;max-width:1200px;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:clamp(23px,6vh,40px);letter-spacing:.23em;margin:0;font-weight:500}small{color:#d1ba8c;font:12px Georgia,serif;letter-spacing:.13em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:2vw}section button{text-align:left;position:relative;overflow:hidden;padding:0}img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}article{position:absolute;inset:0;background:linear-gradient(transparent 18%,#07191be8 90%);display:flex;flex-direction:column;justify-content:flex-end;padding:2vw}strong{font-weight:500;letter-spacing:.12em;font-size:clamp(20px,7vh,42px);margin:6px 0}footer{font-size:14px}footer span{flex:1}iframe{position:absolute;border:0;top:0;left:env(safe-area-inset-left,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100% - env(safe-area-inset-bottom,0px));background:#112426}#drawer{position:absolute;top:42%;left:max(env(safe-area-inset-left),0px);opacity:.78;padding:9px 6px;font-size:13px}dialog{border:1px solid #a68b54;color:#fce3ad;background:#102729;padding:20px}dialog::backdrop{background:#041011cc}#turn{display:none}
+@media(orientation:portrait){#turn{display:grid;position:absolute;inset:0;background:#102629;place-content:center;text-align:center;gap:20px}#turn b{font-size:44px}#turn button{margin:auto}}
+</style>
+<main><header><h1>十剑降神</h1><small>忆剑归来　·　9.3</small><button onclick="full()">横屏全屏</button></header>
+<section><button id="story" onclick="play('story')"><img src="mist93.webp" fetchpriority="low"><article><small>正篇　/　第一章</small><strong>回雁桥</strong>从渡口出发　→</article></button><button id="arena" onclick="play('arena')"><img src="duel93.webp" fetchpriority="low"><article><small>满修　/　六章首领</small><strong>满修演武</strong>选剑迎战　→</article></button></section>
+<footer><span><a style="color:inherit" href="../">返回原版</a></span><button onclick="play('art')">战画卷</button><button onclick="play('arena','#memory')">忆剑录</button><button onclick="play('enemies')">江湖敌谱</button></footer></main>
+<div id="loading" hidden style="position:absolute;inset:0;z-index:3;background:#0c1e21ed;text-align:center;padding-top:35vh"><span></span><p><button>取消并返回</button></p></div><iframe title="游戏" allowfullscreen hidden></iframe><button hidden id="drawer" onclick="menu()">☰</button>
+<dialog><p>十剑降神　·　横屏版</p><button onclick="resume()">返回游戏</button> <button onclick="full();resume()">全屏</button> <button onclick="leave()">回首页</button><p style="font-size:12px">回首页会结束当前战斗</p></dialog>
+<div id="turn"><b>⟳</b>请横持手机<br>关闭系统方向锁后旋转屏幕<button onclick="full()">尝试横屏全屏</button></div>
+<script>
+const frame=document.querySelector('iframe'),drawer=document.querySelector('#drawer'),dlg=document.querySelector('dialog'),home=document.querySelector('main');
+async function full(){
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch{}
+}
+function menu(){
+ const p=frame.contentDocument.querySelector('#pause,[data-act=pause]');
+ if(p&&p.getClientRects().length){const r=p.getBoundingClientRect();if(p.contains(frame.contentDocument.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))p.click()}
+ dlg.showModal()
+}
+function resume(){dlg.close();frame.focus()}
+function leave(){dlg.close();frame.hidden=drawer.hidden=true;frame.removeAttribute('srcdoc');home.hidden=false}
+let task;
+async function play(mode,hash=''){
+ full();task?.abort();const job=task=new AbortController();
+ const box=document.querySelector('#loading'),msg=box.querySelector('span');
+ box.hidden=false;msg.textContent='正在展卷…';
+ box.querySelector('button').onclick=()=>{job.abort();box.hidden=true};
+ const file=mode+(['story','arena'].includes(mode)?'-single':'')+'.html';
+ const cdn='https://cdn.jsdmirror.cn/gh/himing234-collab/wumingdu@26f82b9bc03e90c33e72a1e42745531be9893852/docs/ten/';
+ async function read(url,delay){
+ if(delay)await new Promise(r=>setTimeout(r,delay));
+ if(job.signal.aborted)throw Error();
+ const r=await fetch(url,{signal:job.signal,credentials:'omit',referrerPolicy:'no-referrer',priority:'high'});
+ if(!r.ok)throw Error();
+ const bytes=await r.arrayBuffer();
+ if(url!==file){
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(sha!==digests[mode])throw Error();
+ }
+ return new TextDecoder().decode(bytes)
+ }
+ let html;
+ const timer=setTimeout(()=>{if(!job.signal.aborted)msg.textContent='网络较慢，正在尝试备用线路…'},2400);
+ const limit=setTimeout(()=>{if(!job.signal.aborted){job.abort();msg.textContent='连接超时，请返回重试'}},30000);
+ try{html=await Promise.any([read(cdn+file,0),read(file,1500)])}
+ catch{if(!job.signal.aborted)msg.textContent='加载失败，请返回重试';return}
+ finally{clearTimeout(timer);clearTimeout(limit)}
+ if(job.signal.aborted)return;
+ job.abort();box.hidden=true;home.hidden=true;frame.hidden=drawer.hidden=false;
+ if(mode==='arena'&&hash==='#bridge')html=html.replace('<body>','<body data-morph="0">');
+ if(mode==='arena')html=html.replaceAll('location.hash',JSON.stringify(hash));
+ if(mode==='story')html=html.replace('document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()','parent.document.fullscreenElement?parent.document.exitFullscreen?.():parent.full()');
+ frame.onload=()=>{
+ if(frame.hidden)return;
+ frame.focus();
+ frame.contentDocument.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a)return;
+ const m=/^(story|arena|bridge)[.]html(.*)$/.exec(a.getAttribute('href'));if(!m)return;
+ e.preventDefault();play(m[1]==='bridge'?'arena':m[1],m[1]==='bridge'?'#bridge':m[2])
+ })};
+ frame.srcdoc=html
+}
+const digests={"story": "6ae3bd56174afae176673d4cef43b02c5f75178767a0c20095e2f4aa62ef8d0d", "arena": "59f1ff5d86976744cab85c297ca9aabcb8dedcf1b26aa792b48e9a3508fc1020", "art": "9cf5fb5770e6f58e7fb8dd9843fa2903e62569c60027bfc3cec68f78c42e8507", "enemies": "a13e4db23bb795277ae4533af03b44fabe6a9e5a1067ca9547456f6419dfb0f4"};</script></html>
