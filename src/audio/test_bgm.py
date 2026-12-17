@@ -54,5 +54,25 @@ with sync_playwright() as pw:
       visible:document.visibilityState})"""), flush=True)
     assert mobile.evaluate('window.__bgmAudio && !window.__bgmAudio.paused')
     print('mobile touch playback OK')
+    for mode in ('story', 'arena'):
+        launcher = browser.new_page(viewport={'width': 844, 'height': 390}, is_mobile=True, has_touch=True)
+        launcher.on('pageerror', lambda e: print('launcher error', str(e)[:160], flush=True))
+        launcher.add_init_script("""const OldAudio=window.Audio;
+          window.Audio=function(...args){const a=new OldAudio(...args);window.__bgmAudio=a;return a};""")
+        launcher.goto(f'{root}/ten/mobile.html', wait_until='domcontentloaded')
+        print('launcher function', launcher.evaluate('typeof play'), flush=True)
+        launcher.locator('#'+mode).tap()
+        launcher.wait_for_timeout(5500)
+        print('launcher', mode, launcher.locator('#loading span').inner_text(),
+              launcher.locator('iframe').is_visible(),
+              launcher.evaluate("""() => ({hidden:document.querySelector('iframe').hidden,
+                style:getComputedStyle(document.querySelector('iframe')).display,
+                size:document.querySelector('iframe').getBoundingClientRect().toJSON(),
+                srcdoc:document.querySelector('iframe').srcdoc.length})"""), flush=True)
+        assert launcher.evaluate('window.__bgmAudio && !window.__bgmAudio.paused')
+        assert launcher.locator('iframe').is_visible()
+        assert launcher.evaluate('!document.querySelector("iframe").contentDocument.querySelector("#bgmToggle")')
+        print('mobile launcher', mode, 'one music player OK')
+        launcher.close()
     browser.close()
 server.shutdown()

@@ -11,7 +11,7 @@ section{display:grid;grid-template-columns:1fr 1fr;gap:2vw}section button{text-a
 <div id="loading" hidden style="position:absolute;inset:0;z-index:3;background:#0c1e21ed;text-align:center;padding-top:35vh"><span></span><p><button>取消并返回</button></p></div><iframe title="游戏" allowfullscreen hidden></iframe><button hidden id="drawer" onclick="menu()">☰</button>
 <dialog><p>十剑降神　·　横屏版</p><button onclick="resume()">返回游戏</button> <button onclick="full();resume()">全屏</button> <button onclick="leave()">回首页</button><p style="font-size:12px">回首页会结束当前战斗</p></dialog>
 <div id="turn"><b>⟳</b>请横持手机<br>关闭系统方向锁后旋转屏幕<button onclick="full()">尝试横屏全屏</button></div>
-<script>
+<script src="bgm.js"></script><script>
 const frame=document.querySelector('iframe'),drawer=document.querySelector('#drawer'),dlg=document.querySelector('dialog'),home=document.querySelector('main');
 async function full(){
  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch{}
@@ -30,7 +30,7 @@ async function play(mode,hash=''){
  box.hidden=false;msg.textContent='正在展卷…';
  box.querySelector('button').onclick=()=>{job.abort();box.hidden=true};
  const file=mode+(['story','arena'].includes(mode)?'-single':'')+'.html';
- const cdn='https://cdn.jsdmirror.cn/gh/himing234-collab/wumingdu@26f82b9bc03e90c33e72a1e42745531be9893852/docs/ten/';
+ const cdn='https://cdn.jsdmirror.cn/gh/himing234-collab/wumingdu@d98024e/docs/ten/';
  async function read(url,delay){
  if(delay)await new Promise(r=>setTimeout(r,delay));
  if(job.signal.aborted)throw Error();
@@ -61,6 +61,7 @@ async function play(mode,hash=''){
  const m=/^(story|arena|bridge)[.]html(.*)$/.exec(a.getAttribute('href'));if(!m)return;
  e.preventDefault();play(m[1]==='bridge'?'arena':m[1],m[1]==='bridge'?'#bridge':m[2])
  })};
- frame.srcdoc=html
+ // The launcher owns one music player; do not start a second one in srcdoc.
+ frame.srcdoc=html.replace('<script src="bgm.js"></scr'+'ipt>','')
 }
-const digests={"story": "6ae3bd56174afae176673d4cef43b02c5f75178767a0c20095e2f4aa62ef8d0d", "arena": "59f1ff5d86976744cab85c297ca9aabcb8dedcf1b26aa792b48e9a3508fc1020", "art": "9cf5fb5770e6f58e7fb8dd9843fa2903e62569c60027bfc3cec68f78c42e8507", "enemies": "a13e4db23bb795277ae4533af03b44fabe6a9e5a1067ca9547456f6419dfb0f4"};</script></html>
+const digests={"story": "8d69e779c03d8f4bd555589a0d75a565721e4420f1a163ec9bfbfd795c65fe06", "arena": "d72303f58ccdb080c257a54543faf5d421e54eee82c1e5afd4db8ca8f469f8", "art": "9cf5fb5770e6f58e7fb8dd9843fa2903e62569c60027bfc3cec68f78c42e8507", "enemies": "a13e4db23bb795277ae4533af03b44fabe6a9e5a1067ca9547456f6419dfb0f4"};</script></html>
