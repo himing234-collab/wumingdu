@@ -33,4 +33,54 @@
  }
  `;
  document.head.append(style);
-})();
+})();const names='少林 武当 丐帮 峨眉 逍遥 天山 大理 星宿 明教'.split(' ');
+const q=s=>document.querySelector(s);
+const css=document.createElement('style');
+css.textContent=`
+#cycleClan{display:none}
+@media(pointer:coarse) and (orientation:landscape){
+#cycleClan:not([hidden]){display:block}
+#tools #cycleClan,#tools #pill,#relics #relic,#relics #turnRelic,#spells #key5,#tools #swapHand,#tools #buffSlot{
+ left:calc(var(--safe-l) + var(--slot)*var(--tu)*1.23)!important;bottom:10px!important;right:auto!important;
+ font:clamp(14px,4vh,21px) KaiTi,serif!important;white-space:nowrap;overflow:hidden}
+#tools #cycleClan{border-color:#edcc85!important;background:#234842!important}
+#tools #buffSlot span{font-size:13px!important;white-space:normal}
+#tools #pill,#relics #relic,#relics #turnRelic{left:calc(var(--safe-l) + (3 + var(--extra)*1.18)*var(--tu))!important;bottom:calc(var(--tu)*1.55)!important;font-size:12px!important;white-space:normal;background:#102427bb!important}
+#tools #pill{--extra:0}#relics #relic{--extra:1}#relics #turnRelic{--extra:2}
+#hud #path{bottom:calc(var(--tu)*2.8)!important}
+#spells #key4::after,#pad [data-press=KeyG]::after{content:attr(data-school);font-size:clamp(15px,4vh,24px)}
+#spells #key8::after,#pad [data-press=KeyJ]::after{font-size:calc(var(--tu)*.78)}
+#spells #key5::after{font-size:clamp(14px,4vh,21px)}
+#cycleClan:active{filter:brightness(1.6)}
+}
+`;
+document.head.append(css);
+function read(){
+ const [d,r]=window.handState?.()||[];
+ if(!d)return [];
+ const ids=names.map((_,i)=>i).filter(i=>!r||r.won['c'+i]);
+ return [d,r,ids]
+}
+function swap(){
+ const [d,r,ids]=read();
+ if(!d||ids.length<2||d.six||d.act?.m===9||d.locked)return;
+ d.clan=ids[(ids.indexOf(d.clan)+1)%ids.length];
+ if(r){d.kit.veteran=r.proven.includes(d.clan);d.ownClan=d.id==='c'+d.clan;d.shownSword=-2}
+ d.note?.('换派 · '+names[d.clan],1);
+ update()
+}
+function update(){
+ if(!matchMedia('(pointer:coarse) and (orientation:landscape)').matches)return;
+ const tools=q('#tools'),[d,r,ids]=read();
+ if(!tools||!d)return;
+ let b=q('#cycleClan');
+ if(!b){b=document.createElement('button');b.id='cycleClan';b.textContent='换派';b.type='button';tools.append(b);
+ b.onpointerdown=e=>{e.stopPropagation();e.preventDefault();swap()};
+ b.onclick=e=>{e.stopPropagation();if(!e.detail)swap()}}
+ b.hidden=!!(ids.length<2||d.clan<0||d.six||d.freeMap||d.locked);
+ const g=q('#key4,#pad [data-press=KeyG]');
+ if(g)g.dataset.school=d.six?'修罗':names[d.clan]||'门派';
+ let i=0;
+ for(const el of [q('#swapHand'),q('#buffSlot'),q('#key5'),b])if(el&&!el.hidden)el.style.setProperty('--slot',i++);
+}
+setInterval(update,160);

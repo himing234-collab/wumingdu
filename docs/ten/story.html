@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><script src="touch-layout.js"></script><script src="bgm.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><script>
+<html lang="zh-CN"><head><script src="touch-layout.js?v=4"></script><script src="bgm.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><script>
 window.inkBoot=(async()=>{
 let idle=Date.now();const parts=["8b544295bf64-0.bin", "8b544295bf64-1.bin", "8b544295bf64-2.bin", "8b544295bf64-3.bin", "8b544295bf64-4.bin"];
 if(!window.DecompressionStream||!crypto.subtle)throw Error();
@@ -501,7 +501,7 @@ dialog.battleScroll .mvpFrame{max-width:min(82vh,100%)}
 document.getElementById('inkProgress').textContent=(window.inkProgress||0)+' / 5';
 window.inkBoot.then(code=>{
 if(!code){location.replace('story-single.html'+location.search+location.hash);return}
-const script=document.createElement('script');script.textContent=code;
+const script=document.createElement('script');script.textContent=code.replace('function PL(){','window.handState=()=>[Te,ve];function PL(){');
 document.getElementById('inkWait').remove();document.body.append(script);delete window.inkBoot;
 requestAnimationFrame(()=>{const style=document.createElement('style');style.textContent='@font-face{font-family:wm;src:url(ink93.woff2);font-display:swap}:root{--cover93:url(cover93.webp);--river93:url(river93.webp)}';document.head.append(style)})
 })

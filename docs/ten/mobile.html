@@ -46,7 +46,7 @@ async function play(mode,hash=''){
  let html;
  const timer=setTimeout(()=>{if(!job.signal.aborted)msg.textContent='网络较慢，正在尝试备用线路…'},2400);
  const limit=setTimeout(()=>{if(!job.signal.aborted){job.abort();msg.textContent='连接超时，请返回重试'}},30000);
- try{html=await Promise.any([read(cdn+file,0),read(file,1500)])}
+ try{html=await Promise.any([read(cdn+file,900),read(file,0)])}
  catch{if(!job.signal.aborted)msg.textContent='加载失败，请返回重试';return}
  finally{clearTimeout(timer);clearTimeout(limit)}
  if(job.signal.aborted)return;
@@ -65,4 +65,4 @@ async function play(mode,hash=''){
  // The launcher owns one music player; do not start a second one in srcdoc.
  frame.srcdoc=html.replace('<script src="bgm.js"></scr'+'ipt>','')
 }
-const digests={"story": "8d69e779c03d8f4bd555589a0d75a565721e4420f1a163ec9bfbfd795c65fe06", "arena": "d72303f58ccdb080c257a54543faf5d421e54eee82c1e5afd4db8ca8f469f8", "art": "9cf5fb5770e6f58e7fb8dd9843fa2903e62569c60027bfc3cec68f78c42e8507", "enemies": "a13e4db23bb795277ae4533af03b44fabe6a9e5a1067ca9547456f6419dfb0f4"};</script></html>
+const digests={"story": "85883ff5ee9f3af0628d7a386da913e9928a9448ca0bb2f47946a02847faa635", "arena": "e706a961f614b6790e4ca362c2569167dd4a94ef91d4b9d408d66d8fa43fa9d9", "art": "9cf5fb5770e6f58e7fb8dd9843fa2903e62569c60027bfc3cec68f78c42e8507", "enemies": "a13e4db23bb795277ae4533af03b44fabe6a9e5a1067ca9547456f6419dfb0f4"};</script></html>
