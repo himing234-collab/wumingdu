@@ -1,6 +1,6 @@
 # 横屏触控验收
 
-布局由 docs/ten/touch-layout.js 统一覆盖现有触控元素：左下摇杆与状态工具，右下圆形战斗按钮，红色放大普攻。保留原生 pointerId 与 pointer capture 逻辑，未改写战斗规则。正篇只展示已解锁按钮；首章 E 仍为场景交互。门派更换仍走原有配装流程。
+布局由 docs/ten/touch-layout.js 统一覆盖现有触控元素：左下摇杆与状态工具，右下圆形战斗按钮，红色放大普攻。保留原生 pointerId 与 pointer capture 逻辑，未改写战斗规则。正篇只展示已解锁按钮；首章 E 仍为场景交互。横屏战中点换派依次切换已学门派，共享冷却，仅本场有效。满修可轮换九派。
 
 运行：`python src/touch/verify.py 3 later`，以及 `python src/touch/verify.py 1`。
 

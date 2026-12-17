@@ -45,7 +45,7 @@ css.textContent=`
  font:clamp(14px,4vh,21px) KaiTi,serif!important;white-space:nowrap;overflow:hidden}
 #tools #cycleClan{border-color:#edcc85!important;background:#234842!important}
 #tools #buffSlot span{font-size:13px!important;white-space:normal}
-#tools #pill,#relics #relic,#relics #turnRelic{left:calc(var(--safe-l) + (3 + var(--extra)*1.18)*var(--tu))!important;bottom:calc(var(--tu)*1.55)!important;font-size:12px!important;white-space:normal;background:#102427bb!important}
+#tools #pill,#relics #relic,#relics #turnRelic{left:calc(var(--safe-l) + (3.32 + var(--extra)*1.26)*var(--tu))!important;bottom:calc(var(--tu)*1.55)!important;font-size:12px!important;white-space:normal;background:#102427bb!important}
 #tools #pill{--extra:0}#relics #relic{--extra:1}#relics #turnRelic{--extra:2}
 #hud #path{bottom:calc(var(--tu)*2.8)!important}
 #spells #key4::after,#pad [data-press=KeyG]::after{content:attr(data-school);font-size:clamp(15px,4vh,24px)}
@@ -58,14 +58,14 @@ document.head.append(css);
 function read(){
  const [d,r]=window.handState?.()||[];
  if(!d)return [];
- const ids=names.map((_,i)=>i).filter(i=>!r||r.won['c'+i]);
+ const ids=names.map((_,i)=>i).filter(i=>!r||Object.hasOwn(r.won,'c'+i));
  return [d,r,ids]
 }
 function swap(){
  const [d,r,ids]=read();
  if(!d||ids.length<2||d.six||d.act?.m===9||d.locked)return;
  d.clan=ids[(ids.indexOf(d.clan)+1)%ids.length];
- if(r){d.kit.veteran=r.proven.includes(d.clan);d.ownClan=d.id==='c'+d.clan;d.shownSword=-2}
+ if(r){d.kit.veteran=r.proven.includes(d.clan);d.ownClan=d.id==='c'+d.clan&&r.clan===d.clan;d.shownSword=-2}
  d.note?.('换派 · '+names[d.clan],1);
  update()
 }
