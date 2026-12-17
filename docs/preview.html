@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十剑降神 · 三渲二武学篇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#254040,#07171a 75%);color:#f2e7ca;font:16px/1.65 'Microsoft YaHei',sans-serif}main{width:min(1100px,94vw);margin:auto;padding:25px 0 50px}a{color:#f5d599;text-decoration:none}nav{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #c9ab7366;padding:0 0 17px}h1{font:clamp(34px,5vw,60px) KaiTi,STKaiti,serif;letter-spacing:.12em;margin:25px 0 3px}p{color:#d7d2bf;margin:0 0 22px}video{display:block;width:100%;aspect-ratio:16/9;background:#080d0e;border:1px solid #c9ab7377}section{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}button{cursor:pointer;background:#193337;color:#f4e5c2;border:1px solid #b89a69;padding:10px 16px;font:inherit}button[aria-pressed=true]{background:#ae432b;border-color:#efc286}.note{font-size:14px;color:#c9c5b4}footer{margin-top:24px;border-top:1px solid #c9ab7366;padding-top:17px;display:flex;gap:25px;flex-wrap:wrap}@media(max-width:600px){main{padding-top:15px}nav{font-size:13px}h1{margin-top:19px}section{align-items:flex-start}}
+</style>
+<main>
+<nav><a href="./">← 返回试玩首页</a><span>十剑降神　／　宣发展示</span></nav>
+<h1>三渲二武学篇</h1>
+<p>三大流派 · 十大名剑 · 剑魂附身 · 护身修罗</p>
+<video id="film" controls playsinline preload="none" poster="media/shijian-wuxue-poster.jpg" aria-label="十剑降神三渲二武学篇，79.5秒"></video>
+<section><div><button id="lite" type="button" aria-pressed="false">流畅版 · 720P</button> <button id="high" type="button" aria-pressed="false">高清版 · 1080P</button></div><div class="note">79.5 秒 · 点击播放后加载视频</div></section>
+<footer><a href="ten/story.html">正篇首章 →</a><a href="ten/arena.html">满修演武 →</a><a href="#" id="download">下载当前画质</a></footer>
+</main>
+<script>
+const film=document.getElementById('film');
+const files={lite:'media/shijian-wuxue-720p.mp4',high:'media/shijian-wuxue-1080p.mp4'};
+const preferred=matchMedia('(max-width: 740px)').matches?'lite':'high';
+function choose(mode){const time=film.currentTime||0,playing=!film.paused;film.src=files[mode];film.load();film.addEventListener('loadedmetadata',()=>{if(time)film.currentTime=Math.min(time,film.duration||time);if(playing)film.play().catch(()=>{});},{once:true});for(const id of Object.keys(files))document.getElementById(id).setAttribute('aria-pressed',String(id===mode));document.getElementById('download').href=files[mode]}
+choose(preferred);
+for(const id of Object.keys(files))document.getElementById(id).addEventListener('click',()=>choose(id));
+</script>
+</html>
