@@ -2,3 +2,4 @@ node_modules/
 __pycache__/
 src/*/index.html
 silktest.html
+/test-artifacts/

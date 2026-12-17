@@ -61,6 +61,7 @@ async function play(mode,hash=''){
  const m=/^(story|arena|bridge)[.]html(.*)$/.exec(a.getAttribute('href'));if(!m)return;
  e.preventDefault();play(m[1]==='bridge'?'arena':m[1],m[1]==='bridge'?'#bridge':m[2])
  })};
+ if(!html.includes('touch-layout.js'))html=html.replace('<head>','<head><script src="touch-layout.js"></scr'+'ipt>');
  // The launcher owns one music player; do not start a second one in srcdoc.
  frame.srcdoc=html.replace('<script src="bgm.js"></scr'+'ipt>','')
 }
