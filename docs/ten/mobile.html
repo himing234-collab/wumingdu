@@ -56,7 +56,6 @@ async function play(mode,hash=''){
  if(mode==='story')html=html.replace('document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()','parent.document.fullscreenElement?parent.document.exitFullscreen?.():parent.full()');
  frame.onload=()=>{
  if(frame.hidden)return;
- frame.focus();
  frame.contentDocument.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');if(!a)return;
  const m=/^(story|arena|bridge)[.]html(.*)$/.exec(a.getAttribute('href'));if(!m)return;
